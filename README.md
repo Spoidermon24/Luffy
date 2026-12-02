@@ -1,469 +1,112 @@
 # My Mac Setup
 
-contains info on all the apps / tools / settings I use on my Mac.(Backup)
+My setup notes for getting back up and running on a fresh Mac.
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+* [Setup Road Map](#setup-road-map) — the order I follow.
+* [Apps](Apps.md) — Homebrew casks, App Store apps, website downloads, and manual installs.
+* [Brew Formulae](Brew-Formulae.md) — the command-line tools I install directly.
+* [Brew Commands](Brew-Commands.md) — cheatsheet and commands I use.
+* [Quick Setup](#quick-setup) — detailed steps and checks.
 
-- [My Macbook Specs](#My-Macbook-Specs)
+## Setup Road Map
 
+1. Go through the macOS setup screen, sign in, and check Software Update.
+2. Set up Finder, then go through System Settings for the Dock size, magnification, widgets, trackpad, and permissions.
+3. Open the built-in apps I use and configure them.
+4. Bring back Desktop, Documents, and Downloads files from the SSD if I have a copy there.
+5. Go through [App Store Apps](Apps.md#app-store-apps), [Browser Downloads](Apps.md#browser-downloads), and the [manual app list](Apps.md#crack-apps).
+6. Open Terminal and install the command-line tools. Set up Homebrew, then use Xcodes for full Xcode when I need it.
+7. Set up Oh My Zsh, Powerlevel10k, and Zsh autosuggestions. Restore my dotfiles from the Luffy backup.
+8. Install the [Brew Formulae](Brew-Formulae.md) and [Brew Casks](Apps.md#brew-casks) I need. Restore browser, launcher, terminal, and editor settings.
+9. Sign in to GitHub, open an active project, and make sure I can run or build it.
 
+## Quick Setup
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+Get Helium, Raycast, iTerm2, VS Code, GitHub, and one active project working first. Install the rest of [Apps](Apps.md) as I need them.
 
-## My Macbook Specs (Current)
+### 1. Keep the Setup Files Handy
 
-* Laptop: Macbook pro (Aug 2024)
-* Cpu: M3pro (11 Core CPU(5 performance & 6 efficiency))
-* Gpu: M3pro (14 Core GPU)
-* Memory: 18gb(RAM) ; 512gb(ROM)
+Copy my live dotfiles into `dotfiles/` in the Luffy checkout for backup. The originals stay in their usual locations. Review the copies before committing and pushing them, then check that the backup is visible on GitHub. On a replacement Mac, clone Luffy to get the saved copies.
 
-### Setup Road Map
+Keep the app exports and account recovery details somewhere private that I can access from the replacement Mac.
 
-Go Through Setup Screen
+* A Helium bookmark export and a list of the browser extensions I want back.
+* A Raycast settings export and its passphrase, kept separately in my password manager. If I use VS Code Settings Sync, check that it has finished syncing. Keep an iTerm2 settings export handy too.
+* Access to my Apple Account, password manager, GitHub, and their two-factor recovery methods.
 
-Finder Settings
+Export bookmarks from Helium's Bookmark Manager. Use **Export Settings & Data** in Raycast and the export controls in **iTerm2 → Settings → General → Settings**. [Raycast import and export](https://manual.raycast.com/import-export) · [iTerm2 settings](https://iterm2.com/documentation-preferences-general.html)
 
-System Settings(Including Dock Size,Magnification,Widgets,Some Permmisions,Etc....)
+### 2. Set Up macOS
 
-Then Go Through All Default Apps And Configure Them...
+1. Finish the setup screens. Sign in to my Apple Account and password manager, connect to Wi-Fi, and check **System Settings → General → Software Update**.
+2. In Finder, choose **View → Show Path Bar** and **View → Show Status Bar**. Use Icon View where I want it. Add the folders I use to the Finder sidebar, and enable **Show all filename extensions** in Finder Settings → Advanced.
+3. In **System Settings → Desktop & Dock**, enable auto-hide and magnification, then turn off suggested and recent apps. Adjust the Dock size for the new display. In **System Settings → Trackpad**, enable secondary click and leave Tap to Click off.
+4. Install Apple's command-line tools in Terminal and wait for the installer to finish. Full Xcode can wait until I need it.
 
-Backup Destop, Documents, Download Files from SSD
-
-Then Install AppStore-Apps.md
-
-Then Install Browser-Apps.md
-
-Then Crack-Apps.md
-
-Now,
-Open Terminal
-
-Then Install Xcode And Install Command Line Tools Via Terminal
 ```sh
 xcode-select --install
+xcode-select -p
 ```
 
-Ohh My Zsh
+### 3. Install Homebrew and My First Apps
 
-Powerlevel10k
+Run the installer from [Homebrew](https://brew.sh/). Follow its **Next steps** to add Homebrew to my login shell. The following loads it in the current session on Apple silicon.
 
-zsh autosuggestions
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew --version
+brew install git gh
+brew install --cask helium-browser raycast iterm2 visual-studio-code
+```
 
-Then Install Brew-Formulae.md
+For the first pass, open each app and check that its settings and shortcuts work.
 
-Then Install Brew-Casks.md
+| App | What to restore |
+| --- | --- |
+| Helium | Import the bookmarks HTML file from Bookmark Manager. Reinstall the extensions I use and sign in to websites through my password manager. |
+| Raycast | Run **Import Settings & Data** and select the categories I need. Set my launcher hotkey and grant the macOS permissions required by the features I use. |
+| iTerm2 | Import my saved settings if I have them. Check the default profile, font, colors, and key mappings. |
+| VS Code | Sign in to the account I use for **Settings Sync**. Restore settings, extensions, and keybindings, then use **Shell Command: Install 'code' command in PATH** if `code` is unavailable. |
 
+[Homebrew installation](https://docs.brew.sh/Installation) · [VS Code Settings Sync](https://code.visualstudio.com/docs/configure/settings-sync)
 
+### 4. Restore My Shell and Git Settings
 
-# Setting Up Macbook
-Here’s a comprehensive guide that combines both the main steps and the detailed next steps:
+Install what my Zsh files expect. Skip either clone if its destination already contains the tool.
 
-### 1. **System Update**
-   - **Check for macOS Updates**:
-     - Go to `System Settings` > `General` > `Software Update` and install any available updates.
-   - **Install Xcode Command Line Tools**:
-     - Open Terminal and run:
-       ```bash
-       xcode-select --install
-       ```
-     - A pop-up will appear. Follow the on-screen instructions to complete the installation.
-     - Once installed, verify by running:
-       ```bash
-       gcc --version
-       ```
-     - You should see the version information for `gcc`, confirming the installation.
+```sh
+brew install nvm pyenv zsh-autosuggestions
+mkdir -p "$HOME/.nvm"
+git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
+  "$HOME/.oh-my-zsh/custom/themes/powerlevel10k"
+```
 
-### 2. **Homebrew Installation**
-   - **Install Homebrew**: 
-     - Run the following in Terminal:
-       ```bash
-       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-       ```
-   - **Add Homebrew to your PATH**:
-     - The installation script typically suggests adding a line to your `.zprofile` or `.zshrc`. Follow the instructions, or manually add it:
-       ```bash
-       echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
-       eval "$(/opt/homebrew/bin/brew shellenv)"
-       ```
-   - **Update Homebrew**:
-     - Run:
-       ```bash
-       brew update
-       brew upgrade
-       ```
-   - **Check Installation**:
-     - Verify the installation by running:
-       ```bash
-       brew doctor
-       ```
-     - This will check for any issues with your installation.
+1. Open `dotfiles/` in my Luffy checkout. Compare the saved copies with the new Mac's versions before restoring them.
+2. Copy `.zshrc`, `.zprofile`, `.bash_profile`, and `.p10k.zsh` into my home directory.
+3. My old `.zshrc` and `.zprofile` are symlinks into `~/.mac-setup/dotfiles/`. The copies contain their contents and can go directly into my home directory. Review user-specific paths and startup commands before opening a new terminal.
+4. Open a new iTerm2 session. Run `command -v brew git gh pyenv nvm` to check that my shell can find the tools. If the prompt icons are missing, select a Powerlevel10k-compatible font in iTerm2.
 
-### 3. **Development Environment Setup**
-   - **Text Editor/IDE**:
-     - **VS Code**: Lightweight and highly customizable.
-       - Install via Homebrew:
-         ```bash
-         brew install --cask visual-studio-code
-         ```
-     - **Next Steps**:
-       - After installation, open it from the terminal:
-         ```bash
-         code
-         ```
-       - **Install Extensions**:
-         - Open the Extensions view (`Cmd+Shift+X`) and search for:
-           - **Python** by Microsoft.
-           - **ESLint** for JavaScript/TypeScript linting.
-           - **Prettier** for code formatting.
-           - **GitLens** for Git integration.
-           - **Docker** for Docker support.
-         - Configure your settings in `settings.json` (accessible via the Command Palette `Cmd+Shift+P` and typing "Preferences: Open Settings (JSON)").
-   
-     - **JetBrains IDEs**: If you prefer something more feature-rich (like IntelliJ IDEA, PyCharm, WebStorm, etc.), you can download them from [JetBrains](https://www.jetbrains.com/).
-       - **Next Steps**:
-         - After installation, launch the IDE, sign in to your JetBrains account, and install the necessary plugins depending on your language (e.g., Python, JavaScript, etc.).
+### 5. Get One Project Running
 
-   - **Terminal Enhancements**:
-     - **iTerm2**: A better terminal emulator for macOS.
-       - Install via Homebrew:
-         ```bash
-         brew install --cask iterm2
-         ```
-       - **Next Steps**:
-         - After installation, set it as your default terminal.
-         - Open iTerm2, go to `Preferences` > `Profiles` > `General` > `Command`, and set it to `/bin/zsh`.
-         - **Customize iTerm2**:
-           - Install custom color schemes or fonts via `Preferences` > `Profiles` > `Colors` and `Text`.
+Start with GitHub. Choose the Git protocol I use during sign-in, then clone an active repo. For SSH, use [GitHub's key setup steps](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) on the replacement Mac.
 
-     - **Oh My Zsh**: Framework for managing Zsh configuration.
-       - Install with:
-         ```bash
-         sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-         ```
-       - **Next Steps**:
-         - After installation, your terminal will prompt you to choose a theme.
-         - You can change the theme later by editing the `~/.zshrc` file:
-           ```bash
-           nano ~/.zshrc
-           ```
-           - Change the `ZSH_THEME` to your preferred theme.
-           - After saving, run:
-             ```bash
-             source ~/.zshrc
-             ```
+```sh
+gh auth login
+gh auth status
+```
 
-     - **Powerlevel10k**: A fast theme for Zsh.
-       - After installing Oh My Zsh, install Powerlevel10k:
-         ```bash
-         git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
-         echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
-         ```
-       - **Next Steps**:
-         - After installation, run the configuration wizard:
-           ```bash
-           p10k configure
-           ```
-         - This will guide you through customizing the look and feel of your terminal.
+Set my Git commit name and email on the new Mac. Run `gh repo clone OWNER/REPO` with the actual repository name. Open the checkout in VS Code and read its setup instructions before picking a runtime.
 
-### 4. **Programming Languages & Tools**
-   - **Node.js & npm**:
-     - Install using Homebrew:
-       ```bash
-       brew install node
-       ```
-     - **Next Steps**:
-       - After installation, verify the installation:
-         ```bash
-         node -v
-         npm -v
-         ```
-       - Consider installing **nvm** (Node Version Manager) to manage multiple Node.js versions:
-         ```bash
-         brew install nvm
-         ```
-       - Create a directory for nvm:
-         ```bash
-         mkdir ~/.nvm
-         ```
-       - Add the following to your `~/.zshrc`:
-         ```bash
-         export NVM_DIR="$HOME/.nvm"
-         [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
-         ```
-       - Install a specific Node.js version with `nvm`:
-         ```bash
-         nvm install 16
-         ```
+* **Node** — when the checkout has a `.nvmrc`, run `nvm install` and `nvm use` from the project folder. Otherwise use the version required by the project. My old Mac has Node 16, 22, and 24 under nvm. Install 16 only if an older project requires it. Use the package manager named by the project and run its documented check. [nvm instructions](https://github.com/nvm-sh/nvm)
+* **Python** — install the project's Python version with `pyenv` if needed. In the repo, run `python -m venv .venv` and `source .venv/bin/activate`, then install dependencies using the project's instructions. Use `pipx` for standalone Python CLIs.
+* **Xcode** — run `brew install --cask xcodes-app`. Use Xcodes to download and select the Xcode version the project needs. Launch that Xcode, finish first-run setup, and install the simulator runtime if the project uses one. Confirm the selection with `xcodebuild -version`, then build or run the project. Add CocoaPods if the project uses it. [Xcodes](https://github.com/XcodesOrg/XcodesApp)
 
-   - **Python**:
-     - Install using Homebrew:
-       ```bash
-       brew install python
-       ```
-     - **Next Steps**:
-       - After installation, verify:
-         ```bash
-         python3 --version
-         pip3 --version
-         ```
-       - To manage environments, install `virtualenv`:
-         ```bash
-         pip3 install virtualenv
-         ```
-       - For Python 2 and 3 compatibility, consider installing **pyenv**:
-         ```bash
-         brew install pyenv
-         ```
-       - Configure your shell to use pyenv:
-         ```bash
-         echo 'eval "$(pyenv init --path)"' >> ~/.zprofile
-         echo 'eval "$(pyenv init -)"' >> ~/.zshrc
-         ```
+Use [Brew Formulae](Brew-Formulae.md) for the other CLI tools. Install Java or media utilities when I have a project that needs them.
 
-   - **Ruby**:
-     - Install using Homebrew:
-       ```bash
-       brew install ruby
-       ```
-     - **Next Steps**:
-       - After installation, verify:
-         ```bash
-         ruby -v
-         gem -v
-         ```
-       - Consider installing **rbenv** to manage Ruby versions:
-         ```bash
-         brew install rbenv
-         rbenv init
-         ```
-       - Add the following to your `~/.zshrc`:
-         ```bash
-         eval "$(rbenv init - zsh)"
-         ```
-       - Install a Ruby version:
-         ```bash
-         rbenv install 3.0.0
-         ```
+### 6. Finish the Rest of the Setup
 
-   - **Java**:
-     - Install using Homebrew:
-       ```bash
-       brew install openjdk
-       ```
-     - **Next Steps**:
-       - After installation, verify:
-         ```bash
-         java -version
-         javac -version
-         ```
-       - Consider installing **SDKMAN** to manage multiple SDKs, including Java:
-         ```bash
-         curl -s "https://get.sdkman.io" | bash
-         source "$HOME/.sdkman/bin/sdkman-init.sh"
-         ```
-       - Install a specific JDK version:
-         ```bash
-         sdk install java 11.0.10.hs-adpt
-         ```
-
-   - **Docker**:
-     - Install using Homebrew:
-       ```bash
-       brew install --cask docker
-       ```
-     - **Next Steps**:
-       - After installation, launch Docker Desktop.
-       - Verify Docker is running by typing:
-         ```bash
-         docker --version
-         docker run hello-world
-         ```
-       - The `hello-world` image should download and run successfully.
-
-### 5. **Version Control**
-   - **Git**:
-     - Should already be installed with Xcode CLI tools, but you can update it via Homebrew:
-       ```bash
-       brew install git
-       ```
-     - **Next Steps**:
-       - After installation, verify:
-         ```bash
-         git --version
-         ```
-       - Set up your global Git configuration:
-         ```bash
-         git config --global user.name "Your Name"
-         git config --global user.email "your_email@example.com"
-         git config --global core.editor "code --wait"
-         ```
-
-   - **GitHub CLI**:
-     - Install using Homebrew:
-       ```bash
-       brew install gh
-       ```
-     - **Next Steps**:
-       - After installation, log in to GitHub:
-         ```bash
-         gh auth login
-         ```
-       - You can clone repositories using:
-         ```bash
-         gh repo clone owner/repo
-         ```
-
-   - **Git Clients**:
-     - **GitKraken** or **Sourcetree** for GUI-based Git management:
-       ```bash
-       brew install --cask gitkraken
-       brew install --cask sourcetree
-       ```
-     - **Next Steps**:
-       - After installation, open the client,
-
- and connect it to your GitHub, GitLab, or Bitbucket accounts for easier repository management.
-
-### 6. **Database Management**
-   - **PostgreSQL**:
-     - Install using Homebrew:
-       ```bash
-       brew install postgresql
-       ```
-     - **Next Steps**:
-       - After installation, start the service:
-         ```bash
-         brew services start postgresql
-         ```
-       - Verify the installation by connecting to the database:
-         ```bash
-         psql postgres
-         ```
-
-   - **MySQL**:
-     - Install using Homebrew:
-       ```bash
-       brew install mysql
-       ```
-     - **Next Steps**:
-       - After installation, start the service:
-         ```bash
-         brew services start mysql
-         ```
-       - Secure the installation:
-         ```bash
-         mysql_secure_installation
-         ```
-       - Connect to the database:
-         ```bash
-         mysql -u root -p
-         ```
-
-   - **MongoDB**:
-     - Install using Homebrew:
-       ```bash
-       brew tap mongodb/brew
-       brew install mongodb-community@5.0
-       ```
-     - **Next Steps**:
-       - After installation, start the service:
-         ```bash
-         brew services start mongodb-community
-         ```
-       - Verify the installation:
-         ```bash
-         mongo --version
-         ```
-
-   - **DB Clients**:
-     - **DBeaver** or **TablePlus** for managing databases:
-       ```bash
-       brew install --cask dbeaver-community
-       brew install --cask tableplus
-       ```
-     - **Next Steps**:
-       - After installation, configure your connections to the databases you work with, and test the connection.
-
-### 7. **Virtualization**
-   - **VirtualBox**:
-     - Install using Homebrew:
-       ```bash
-       brew install --cask virtualbox
-       ```
-     - **Next Steps**:
-       - After installation, open VirtualBox and create your first virtual machine (VM) by following the on-screen instructions.
-       - Download an ISO for the OS you want to install and attach it to the VM.
-
-   - **Vagrant**:
-     - Install using Homebrew:
-       ```bash
-       brew install --cask vagrant
-       ```
-     - **Next Steps**:
-       - After installation, create a new Vagrant project:
-         ```bash
-         mkdir my-vagrant-project
-         cd my-vagrant-project
-         vagrant init ubuntu/bionic64
-         ```
-       - Start the VM:
-         ```bash
-         vagrant up
-         ```
-
-### 8. **Containers and Kubernetes**
-   - **Docker**:
-     - Install as mentioned above.
-     - **Next Steps**:
-       - With Docker Desktop running, explore Docker Compose:
-         - Create a `docker-compose.yml` file in a project directory and run:
-           ```bash
-           docker-compose up
-           ```
-
-   - **Minikube**:
-     - Install using Homebrew:
-       ```bash
-       brew install minikube
-       ```
-     - **Next Steps**:
-       - After installation, start Minikube:
-         ```bash
-         minikube start
-         ```
-       - Verify the setup:
-         ```bash
-         kubectl cluster-info
-         ```
-
-### 9. **Miscellaneous Tools**
-   - **Postman**:
-     - Install using Homebrew:
-       ```bash
-       brew install --cask postman
-       ```
-     - **Next Steps**:
-       - After installation, sign in or create an account, and start organizing your API requests into collections.
-
-   - **Insomnia**:
-     - Install using Homebrew:
-       ```bash
-       brew install --cask insomnia
-       ```
-     - **Next Steps**:
-       - After installation, import any existing API collections or start creating new ones.
-
-### 10. **Configuration and Customization**
-   - **Dotfiles**:
-     - Clone your dotfiles repository (if you have one) and run the setup script if applicable:
-       ```bash
-       git clone https://github.com/your-username/dotfiles.git ~/dotfiles
-       cd ~/dotfiles
-       ./install.sh
-       ```
-     - **Next Steps**:
-       - Ensure your `.zshrc`, `.gitconfig`, and other configuration files are set up according to your preferences.
-
-
-
+* Use [Apps](Apps.md) to install the remaining casks and open the App Store listings. Use the all-casks command if I want the full app set on the replacement Mac.
+* In Glaze, recover the custom apps from Glaze or their project sources. Open one to check that it works.
+* In Final Cut Pro and DaVinci Resolve, open an existing project or library and relink its media if needed. In Plex or Jellyfin, reconnect the media locations I already have and play a sample.
+* Open one important browser bookmark, confirm my Raycast hotkey works, and run or build one active project before I call the setup done.
