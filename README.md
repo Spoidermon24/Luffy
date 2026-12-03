@@ -13,7 +13,7 @@ My setup notes for getting back up and running on a fresh Mac.
 2. Set up Finder preferences, then go through System Settings.
 3. Open the built-in apps I use and configure them.
 4. Bring back Desktop, Documents, and Downloads files from the SSD if I have a copy there.
-5. Open Terminal and install the command-line tools, Set up Oh My Zsh, Powerlevel10k, Zsh autosuggestions, replace & configure dotfiles(you have to reload shell after replacing dotfiles for it to work) from the Luffy backup.
+5. [Quick Setup Below](Readme.md#Quick-Setup) Open Terminal and install the command-line tools, Set up Oh My Zsh, Powerlevel10k, Zsh autosuggestions, replace & configure dotfiles(you have to reload shell after replacing dotfiles for it to work) from the Luffy backup.
 6. Install [Apps](Apps.md) brew casks, app store apps, browser apps, crack apps(install utorrent first for crack apps to downlaod).
 7. Install the [Brew Formulae](Apps.md#Brew-Formulae) I need.
 8. Restore raycast backup from icloud & configure it
@@ -94,39 +94,12 @@ Create the directory `nvm` expects.
 mkdir -p "$HOME/.nvm"
 ```
 
-### 5. Restore my dotfiles
+### 5. Restore dotfiles and reload Zsh
 
-Make a temporary folder for the Luffy checkout.
-
-```sh
-luffy_dir="$(mktemp -d)"
-```
-
-Download the backup into that folder.
-
-```sh
-git clone --depth=1 https://github.com/Spoidermon24/Luffy.git "$luffy_dir"
-```
-
-Copy each file separately. If Terminal asks before replacing a file, check whether I want to keep the Mac’s existing copy first.
-
-```sh
-cp -i "$luffy_dir/dotfiles/.zprofile" "$HOME/.zprofile"
-```
-
-```sh
-cp -i "$luffy_dir/dotfiles/.zshrc" "$HOME/.zshrc"
-```
-
-```sh
-cp -i "$luffy_dir/dotfiles/.bash_profile" "$HOME/.bash_profile"
-```
-
-```sh
-cp -i "$luffy_dir/dotfiles/.p10k.zsh" "$HOME/.p10k.zsh"
-```
-
-Reload Zsh so it picks up the restored settings.
+1. Download [.zprofile](dotfiles/.zprofile), [.zshrc](dotfiles/.zshrc), [.bash_profile](dotfiles/.bash_profile), and [.p10k.zsh](dotfiles/.p10k.zsh) using the download button on each GitHub file page.
+2. In Finder, press "**⌘ + Shift + .**" to show hidden files.
+3. Copy the four files. In Finder, press **⌘ + Shift + H** to open my home folder, then paste them there.
+4. In Terminal, run this to start a fresh Zsh session in the same window. It loads both `.zprofile` and `.zshrc`.
 
 ```sh
 exec /bin/zsh -l
@@ -136,5 +109,5 @@ If the prompt icons look wrong in iTerm2, install and select the [recommended Po
 
 ### 6. Install my apps and restore Raycast
 
-- Install the [Homebrew casks](Apps.md#brew-casks) and [formulae](Apps.md#brew-formulae) I need. Use [Apps.md](Apps.md) for the remaining manual installs.
-- Open Raycast and run **Import Settings & Data**. Select my `.rayconfig` backup from iCloud Drive, enter its passphrase if prompted, then check my launcher shortcut and permissions. [Raycast import guide](https://manual.raycast.com/import-export)
+- Install the [Apps.md](Apps.md).
+- Open Raycast and run **Import Settings & Data**. Select my `.rayconfig` backup from iCloud Drive.
