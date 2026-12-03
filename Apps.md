@@ -75,3 +75,35 @@ brew install --cask \
   raycast selfcontrol sf-symbols stats telegram visual-studio-code \
   vlc xcodes-app ardia-browser/tap/ardia yetanotherbrowser/tap/yab
 ```
+
+## Brew Formulae
+
+### Git and Shell
+
+| Formula | Install command |
+| --- | --- |
+| Git | `brew install git` |
+| GitHub CLI | `brew install gh` |
+| git-filter-repo | `brew install git-filter-repo` |
+| Zsh Autosuggestions | `brew install zsh-autosuggestions` |
+
+### Media Tools
+
+| Formula | Install command |
+| --- | --- |
+| ExifTool | `brew install exiftool` |
+| FFmpeg | `brew install ffmpeg` |
+| yt-dlp | `brew install yt-dlp` |
+
+### Project Tools
+
+| Formula | Install command |
+| --- | --- |
+| nvm | `brew install nvm` |
+| Node.js | `brew install node` |
+| pyenv | `brew install pyenv` |
+| pipx | `brew install pipx` |
+| OpenJDK | `brew install openjdk` |
+| CocoaPods | `brew install cocoapods` |
+| OpenSSL 3 | `brew install openssl@3` |
+| zlib | `brew install zlib` |
