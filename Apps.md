@@ -2,8 +2,6 @@
 
 ## Brew Casks
 
-The [copyable command](#install-all-brew-casks) to install all casks at once is at the bottom.
-
 | App | Install command |
 | --- | --- |
 | Antigravity | `brew install --cask antigravity` |
@@ -41,6 +39,18 @@ Install and switch Xcode versions from **Xcodes** app.
 
 For Glaze, reinstall SubsTrack, and Video Downloader from Glaze.
 
+**Run this command to install all the above brew casks at once:**
+
+```sh
+brew install --cask \
+  antigravity chatgpt thebrowsercompany-dia discord raycast-glaze \
+  handbrake-app helium-browser hiddenbar inkscape iterm2 jellyfin \
+  mkvtoolnix-app notion notion-calendar plex-media-server protonvpn \
+  raycast selfcontrol sf-symbols stats telegram visual-studio-code \
+  vlc xcodes-app ardia-browser/tap/ardia yetanotherbrowser/tap/yab
+```
+
+
 ## App Store Apps
 
 * [ComicMonster](https://apps.apple.com/in/app/comicmonster/id1454166449?mt=12)
@@ -62,19 +72,6 @@ For Glaze, reinstall SubsTrack, and Video Downloader from Glaze.
 * [Final Cut Pro](https://www.torrentmac.net/final-cut-pro-13-0/)
 * [Compressor Creator Studio](https://www.torrentmac.net/compressor-6-0/)
 * [Motion Creator Studio](https://www.torrentmac.net/motion-6-2/)
-
-## Install All Brew Casks
-
-Run this command to install all of them at once. Fully qualified names tell Homebrew which developer taps to use.
-
-```sh
-brew install --cask \
-  antigravity chatgpt thebrowsercompany-dia discord raycast-glaze \
-  handbrake-app helium-browser hiddenbar inkscape iterm2 jellyfin \
-  mkvtoolnix-app notion notion-calendar plex-media-server protonvpn \
-  raycast selfcontrol sf-symbols stats telegram visual-studio-code \
-  vlc xcodes-app ardia-browser/tap/ardia yetanotherbrowser/tap/yab
-```
 
 ## Brew Formulae
 
