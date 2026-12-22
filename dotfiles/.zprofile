@@ -1,2 +1,4 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
-eval "$(pyenv init --path)"
+
+# Added by Antigravity CLI installer
+export PATH="/Users/ankith/.local/bin:$PATH"
