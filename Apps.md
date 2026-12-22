@@ -5,6 +5,7 @@
 | App | Install command |
 | --- | --- |
 | Antigravity | `brew install --cask antigravity` |
+| Ardia | `brew install --cask ardia` |
 | ChatGPT | `brew install --cask chatgpt` |
 | Dia | `brew install --cask thebrowsercompany-dia` |
 | Discord | `brew install --cask discord` |
@@ -24,14 +25,12 @@
 | SelfControl | `brew install --cask selfcontrol` |
 | SF Symbols | `brew install --cask sf-symbols` |
 | Stats | `brew install --cask stats` |
+| T3 Code (Nightly) | `brew install --cask t3-code@nightly` |
 | Telegram | `brew install --cask telegram` |
 | Visual Studio Code | `brew install --cask visual-studio-code` |
 | VLC | `brew install --cask vlc` |
 | Xcodes | `brew install --cask xcodes-app` |
-| Ardia | `brew install --cask ardia-browser/tap/ardia` |
-| Yab | `brew install --cask yetanotherbrowser/tap/yab` |
-
-Ardia and Yab use their developers’ taps since they dont have casks. [Ardia tap](https://github.com/ardia-browser/homebrew-tap) · [Yab tap](https://github.com/yetanotherbrowser/homebrew-tap)
+| Yab | `brew install --cask yab` |
 
 For Dia install [DiaTweaks](https://github.com/JaceThings/DiaTweaks).
 
@@ -39,17 +38,16 @@ Install and switch Xcode versions from **Xcodes** app.
 
 For Glaze, reinstall SubsTrack, and Video Downloader from Glaze.
 
-**Run this command to install all the above brew casks at once:**
+**Run this command to install all the above 27 brew casks at once:**
 
 ```sh
 brew install --cask \
-  antigravity chatgpt thebrowsercompany-dia discord raycast-glaze \
+  antigravity ardia chatgpt thebrowsercompany-dia discord raycast-glaze \
   handbrake-app helium-browser hiddenbar inkscape iterm2 jellyfin \
   mkvtoolnix-app notion notion-calendar plex-media-server protonvpn \
-  raycast selfcontrol sf-symbols stats telegram visual-studio-code \
-  vlc xcodes-app ardia-browser/tap/ardia yetanotherbrowser/tap/yab
+  raycast selfcontrol sf-symbols stats t3-code@nightly telegram \
+  visual-studio-code vlc xcodes-app yab
 ```
-
 
 ## App Store Apps
 
@@ -82,6 +80,7 @@ brew install --cask \
 | Git | `brew install git` |
 | GitHub CLI | `brew install gh` |
 | git-filter-repo | `brew install git-filter-repo` |
+| Powerlevel10k | `brew install powerlevel10k` |
 | Zsh Autosuggestions | `brew install zsh-autosuggestions` |
 
 ### Media Tools
@@ -96,11 +95,15 @@ brew install --cask \
 
 | Formula | Install command |
 | --- | --- |
-| nvm | `brew install nvm` |
 | Node.js | `brew install node` |
-| pyenv | `brew install pyenv` |
-| pipx | `brew install pipx` |
-| OpenJDK | `brew install openjdk` |
 | CocoaPods | `brew install cocoapods` |
-| OpenSSL 3 | `brew install openssl@3` |
-| zlib | `brew install zlib` |
+
+**Install all 10 top-level formulae**
+
+```sh
+brew install cocoapods exiftool ffmpeg gh git \
+git-filter-repo node powerlevel10k yt-dlp \
+zsh-autosuggestions
+```
+
+Run `python3 -m venv .venv` inside each project to isolate its packages.
