@@ -13,7 +13,7 @@ My setup notes for getting back up and running on a fresh Mac.
 2. Set up Finder preferences, then go through System Settings.
 3. Open the built-in apps I use and configure them.
 4. Bring back Desktop, Documents, and Downloads files from the SSD if I have a copy there.
-5. [Quick Setup Below](Readme.md#Quick-Setup) Open Terminal and install the command-line tools, Set up Oh My Zsh, Powerlevel10k, Zsh autosuggestions, replace & configure dotfiles(you have to reload shell after replacing dotfiles for it to work) from the Luffy backup.
+5. [Quick Setup Below](#quick-setup) Open Terminal and install the command-line tools, Set up Homebrew, Powerlevel10k, Zsh autosuggestions, replace & configure dotfiles(you have to reload shell after replacing dotfiles for it to work) from the Luffy backup.
 6. Install [Apps](Apps.md) brew casks, app store apps, browser apps, crack apps(install utorrent first for crack apps to downlaod).
 7. Install the [Brew Formulae](Apps.md#Brew-Formulae) I need.
 8. Restore raycast backup from icloud & configure it
@@ -54,18 +54,12 @@ Check that Homebrew works.
 brew --version
 ```
 
-### 3. Install Oh My Zsh and Powerlevel10k
+### 3. Install Powerlevel10k
 
-Clone Oh My Zsh into the location my `.zshrc` expects.
-
-```sh
-git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
-```
-
-Install Powerlevel10k as an Oh My Zsh theme. My saved `.zshrc` selects it and `.p10k.zsh` restores my prompt settings. [Powerlevel10k setup](https://github.com/romkatv/powerlevel10k#oh-my-zsh)
+Install Powerlevel10k using Homebrew. My saved `.zshrc` loads it and `.p10k.zsh` restores my prompt settings. [Powerlevel10k setup](https://github.com/romkatv/powerlevel10k#homebrew)
 
 ```sh
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME/.oh-my-zsh/custom/themes/powerlevel10k"
+brew install powerlevel10k
 ```
 
 ### 4. Install the tools my shell uses
@@ -74,24 +68,6 @@ Install Zsh autosuggestions.
 
 ```sh
 brew install zsh-autosuggestions
-```
-
-Install `pyenv`, which my `.zprofile` and `.zshrc` load.
-
-```sh
-brew install pyenv
-```
-
-Install `nvm`, which my `.zshrc` uses to load Node versions.
-
-```sh
-brew install nvm
-```
-
-Create the directory `nvm` expects.
-
-```sh
-mkdir -p "$HOME/.nvm"
 ```
 
 ### 5. Restore dotfiles and reload Zsh
